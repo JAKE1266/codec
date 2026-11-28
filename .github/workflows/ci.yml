@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    name: 测试(${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 运行单元测试
+        run: python -m unittest discover -s tests -v
+      - name: 冒烟测试(三模式往返 + 检测)
+        run: |
+          python -m codec --version
+          python -m codec b64 encode "hello" | grep -q "aGVsbG8="
+          python -m codec b64 decode aGVsbG8= | grep -q "hello"
+          python -m codec hex decode "48:65:6C:6C:6F" | grep -q "Hello"
+          python -m codec url encode "中文" | grep -q "%E4%B8%AD%E6%96%87"
+          python -m codec detect Zm9vYmFy | grep -q "foobar"

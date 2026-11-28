@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codec"
+version = "1.0.0"
+description = "codec —— 零依赖的编解码命令行工具:base64/hex/url 编码与解码,宽容输入(缺 padding、分隔符、0x 前缀),格式自动检测"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "JAKE1266" }]
+keywords = ["base64", "hex", "url", "encode", "decode", "codec", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/JAKE1266/codec"
+Issues = "https://github.com/JAKE1266/codec/issues"
+
+[project.scripts]
+codec = "codec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
