@@ -65,14 +65,14 @@ detect("Zm9vYmFy")                         # [{"format": "base64", "decoded": "f
 ## 测试
 
 ```bash
-python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-26 个单元测试:RFC 4648 全向量、缺 padding / 空白宽容往返、URL 安全字母表与归一化解码、hex 大写/分隔/0x/奇数长度、url 中文与 `+` 双语义、检测候选(hex/url/base64 与普通文本不误判)+ CLI 端到端(三模式往返/`--urlsafe` 字母表差异/stdin/`--raw` 二进制提示/JSON 检测/错误处理)。
+27 个单元测试:RFC 4648 全向量、缺 padding / 空白宽容往返、URL 安全字母表与归一化解码、hex 大写/分隔/0x/奇数长度、url 中文与 `+` 双语义、检测候选(hex/url/base64 与普通文本不误判)+ CLI 端到端(三模式往返/`--urlsafe` 字母表差异/stdin/`--raw` 二进制提示/JSON 检测/错误处理、非 UTF-8 终端)。
 
 ## CI
 
-GitHub Actions:ubuntu / windows / macos × Python 3.9 / 3.11 / 3.13,共 9 组合,含冒烟测试。
+GitHub Actions 构建 wheel/sdist 后,在 ubuntu-24.04 / windows / macos × Python 3.9 / 3.11 / 3.13 的九个组合中离线安装真实 wheel,并于仓库外运行已安装冒烟与全部测试。
 
 ## License
 

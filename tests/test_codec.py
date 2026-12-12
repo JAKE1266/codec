@@ -3,8 +3,12 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 import unittest
+
+from pathlib import Path
 
 from codec.core.codec import (b64_decode, b64_encode, detect, hex_decode,
                               hex_encode, url_decode, url_encode)
@@ -184,6 +188,21 @@ class CliTest(unittest.TestCase):
         code, _, err = self.run_cli("b64", "decode", "Zm9v!")
         self.assertEqual(code, 1)
         self.assertIn("非法字符", err)
+
+
+class ConsoleEncodingTest(unittest.TestCase):
+    def test_chinese_output_under_cp1252_console(self):
+        """英文 Windows(cp1252)控制台下,中文按 UTF-8 输出且不崩溃。"""
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0",
+               "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+
+        result = subprocess.run(
+            [sys.executable, "-m", "codec", "b64", "decode", "Zm9v!"],
+            capture_output=True, env=env)
+        self.assertEqual(result.returncode, 1,
+                         result.stderr.decode("utf-8", "replace"))
+        self.assertIn("非法字符", result.stderr.decode("utf-8"))
+
 
 
 if __name__ == "__main__":
