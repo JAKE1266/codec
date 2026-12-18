@@ -1,3 +1,5 @@
+> **已并入 [pykit](https://github.com/JAKE1266/pykit)，请使用 pykit codec** — 本仓库保留为历史参考。
+
 # codec
 
 零依赖的编解码命令行工具:**base64 / hex / url** 三种编码的编码与解码。解码宽容(缺 padding 自动补、空白/冒号/`0x` 前缀统统接受),格式自动检测,支持参数、stdin(`-`)与二进制输出(`--raw`)。只依赖 Python 标准库。
